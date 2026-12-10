@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Isabela's Birthday - Convite</title>
+  <meta name="description" content="Você está convidado para o aniversário da Isabela - 20 de Dezembro às 11:00" />
+  <meta property="og:title" content="Isabela's Birthday" />
+  <meta property="og:description" content="20 DE DEZEMBRO AS 11:00 - ROÇA VOVÓ HELIENA E VOVÔ GERALDO" />
+  <meta name="theme-color" content="#A9C7E4" />
+
+  <!-- Google Fonts: Great Vibes (Script), Cormorant Garamond (Serif), Montserrat (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS DE CORES (PALETA EXATA DO CONVITE ORIGINAL)
+       ========================================================================== */
+    :root {
+      --stripe-blue: #A9C7E4;
+      --stripe-ice: #E6F1FA;
+      --card-cream: #FDFBF7;
+      --frame-blue: #B4CFE8;
+      --slate-navy: #465C71;
+      --pin-navy: #2B4664;
+      --pin-sky: #2EA7E0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--slate-navy);
+      background-color: var(--stripe-ice);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       FUNDO COM LISTRAS VERTICAIS LEVEMENTE ONDULADAS (SVG PATTERN)
+       ========================================================================== */
+    .invitation-stage {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: var(--stripe-ice);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='400' viewBox='0 0 120 400'%3E%3Crect width='120' height='400' fill='%23E6F1FA'/%3E%3Cpath d='M0,0 L28,0 C31,100 24,200 29,300 C31,350 28,380 28,400 L0,400 Z' fill='%23A9C7E4'/%3E%3Cpath d='M58,0 L90,0 C93,90 86,210 91,310 C93,360 90,385 90,400 L58,400 C61,310 55,190 60,90 C61,40 58,15 58,0 Z' fill='%23A9C7E4'/%3E%3C/svg%3E");
+      background-size: 132px 440px;
+      background-repeat: repeat;
+      animation: subtleBgDrift 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes subtleBgDrift {
+      0% { background-position: 0px 0px; }
+      100% { background-position: 0px -24px; }
+    }
+
+    /* ==========================================================================
+       CONTAINER DO CARTÃO (PROPORÇÃO 3:4.2 MOBILE-FIRST)
+       ========================================================================== */
+    .card-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 3 / 4.25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      /* Animação de entrada suave do cartão */
+      opacity: 0;
+      transform: scale(0.92) translateY(16px);
+      animation: cardBloom 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 18px 34px rgba(70, 92, 113, 0.18));
+    }
+
+    @keyframes cardBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Moldura barroca/recortada em SVG ocupando 100% do cartão */
+    .frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Conteúdo interno centralizado dentro da moldura */
+    .card-content {
+      position: relative;
+      z-index: 2;
+      width: 78%;
+      height: 82%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 4% 2% 3% 2%;
+    }
+
+    /* ==========================================================================
+       ANIMAÇÕES DE ENTRADA ESCALONADAS (CHOREOGRAPHED REVEAL)
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.35s; }
+    .delay-2 { animation-delay: 0.55s; }
+    .delay-3 { animation-delay: 0.78s; }
+    .delay-4 { animation-delay: 1.00s; }
+    .delay-5 { animation-delay: 1.22s; }
+    .delay-6 { animation-delay: 1.42s; }
+    .delay-7 { animation-delay: 1.62s; }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       SEÇÃO SUPERIOR: LAÇO E TEXTO CURVADO "YOU'RE INVITED TO"
+       ========================================================================== */
+    .top-header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2%;
+    }
+
+    .top-bow {
+      width: 18%;
+      max-width: 64px;
+      height: auto;
+      margin-bottom: -2px;
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    .arched-title-svg {
+      width: 84%;
+      max-width: 270px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .arched-title-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 2.8px;
+      fill: var(--slate-navy);
+    }
+
+    /* ==========================================================================
+       ILUSTRAÇÃO CENTRAL: BOLO COM VELAS FAISCANTES E ESTRELINHAS
+       ========================================================================== */
+    .cake-section {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -4% 0 -2% 0;
+    }
+
+    .cake-svg {
+      width: 74%;
+      max-width: 245px;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* Animação de cintilação nas faíscas das 3 velas */
+    .sparkler-burst {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .sparkler-1 { animation: sparklerTwinkle 1.35s ease-in-out infinite; }
+    .sparkler-2 { animation: sparklerTwinkle 1.15s ease-in-out 0.3s infinite; }
+    .sparkler-3 { animation: sparklerTwinkle 1.45s ease-in-out 0.6s infinite; }
+
+    @keyframes sparklerTwinkle {
+      0%, 100% {
+        transform: scale(0.92) rotate(0deg);
+        opacity: 0.78;
+      }
+      50% {
+        transform: scale(1.12) rotate(6deg);
+        opacity: 1;
+      }
+    }
+
+    /* Partículas delicadas subindo das velas */
+    .candle-spark-dot {
+      opacity: 0;
+      animation: riseAndFade 2.6s ease-out infinite;
+    }
+    .dot-a { animation-delay: 0.1s; }
+    .dot-b { animation-delay: 0.9s; }
+    .dot-c { animation-delay: 1.7s; }
+    .dot-d { animation-delay: 0.5s; }
+    .dot-e { animation-delay: 1.3s; }
+
+    @keyframes riseAndFade {
+      0% {
+        transform: translateY(0px) scale(0.5);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-22px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Estrelas de 4 pontas piscando ao lado do bolo */
+    .twinkle-star {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .star-left {
+      animation: starPulse 2.8s ease-in-out infinite;
+    }
+    .star-right {
+      animation: starPulse 2.8s ease-in-out 1.4s infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% {
+        transform: scale(0.75);
+        opacity: 0.5;
+      }
+      50% {
+        transform: scale(1.18);
+        opacity: 1;
+      }
+    }
+
+    /* ==========================================================================
+       TÍTULO PRINCIPAL: "Isabela's Birthday" COM BRILHO SUTIL
+       ========================================================================== */
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      margin-top: -2%;
+    }
+
+    .name-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.65rem, 11.5vw, 3.85rem);
+      font-weight: 400;
+      color: var(--slate-navy);
+      line-height: 1.05;
+      padding: 0 6px;
+      /* Efeito shimmer elegante passando suavemente pelo nome */
+      background: linear-gradient(
+        110deg,
+        #465C71 38%,
+        #7B9AB8 48%,
+        #9BB9D6 50%,
+        #7B9AB8 52%,
+        #465C71 62%
+      );
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: nameShimmer 5.5s ease-in-out infinite;
+    }
+
+    @keyframes nameShimmer {
+      0%, 60% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    .subtitle-serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.65rem, 6.8vw, 2.35rem);
+      font-weight: 500;
+      color: var(--slate-navy);
+      letter-spacing: 0.6px;
+      margin-top: -4px;
+    }
+
+    /* ==========================================================================
+       DIVISORES PONTILHADOS (COM LAÇO E COM CORAÇÃO)
+       ========================================================================== */
+    .divider-row {
+      width: 82%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 2% 0;
+    }
+
+    .divider-row.wide {
+      width: 96%;
+    }
+
+    .dotted-line {
+      flex: 1;
+      height: 0;
+      border-bottom: 1.6px dotted var(--slate-navy);
+      opacity: 0.85;
+    }
+
+    .small-bow-svg {
+      width: 26px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .small-heart-svg {
+      width: 11px;
+      height: auto;
+      flex-shrink: 0;
+      animation: heartBeat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.18); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.14); }
+      56% { transform: scale(1); }
+    }
+
+    /* ==========================================================================
+       DATA E HORA
+       ========================================================================== */
+    .date-time {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.78rem, 3.3vw, 1.02rem);
+      letter-spacing: 0.7px;
+      color: var(--slate-navy);
+      text-transform: uppercase;
+      margin: 1% 0 2% 0;
+    }
+
+    /* ==========================================================================
+       LOCALIZAÇÃO CLICÁVEL (GOOGLE MAPS) COM ANIMAÇÃO DE PIN E ONDA
+       ========================================================================== */
+    .location-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--slate-navy);
+      padding: 4px 10px 2px 10px;
+      border-radius: 12px;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .location-link:hover,
+    .location-link:active {
+      transform: scale(1.035);
+      background-color: rgba(169, 199, 228, 0.16);
+    }
+
+    .location-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.76rem, 3.2vw, 0.98rem);
+      letter-spacing: 0.6px;
+      line-height: 1.42;
+      text-transform: uppercase;
+      color: var(--slate-navy);
+    }
+
+    .location-line {
+      display: inline-block;
+      border-bottom: 1.5px solid var(--slate-navy);
+      padding-bottom: 1px;
+    }
+
+    .map-pin-wrapper {
+      position: relative;
+      margin-top: 6px;
+      width: 34px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-pin-svg {
+      width: 30px;
+      height: 34px;
+      overflow: visible;
+    }
+
+    /* Pulo suave do marcador do mapa */
+    .pin-body {
+      animation: pinBounce 2.2s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes pinBounce {
+      0%, 100% { transform: translateY(0px); }
+      45% { transform: translateY(-4.5px); }
+      65% { transform: translateY(0px); }
+    }
+
+    /* Onda azul-celeste expandindo na base do marcador */
+    .pin-ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinRippleWave 2.2s ease-out infinite;
+    }
+
+    @keyframes pinRippleWave {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+      70% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       CANVAS DE PARTÍCULAS INTERATIVAS (TOQUE / CLIQUE)
+       ========================================================================== */
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Ajustes finos para telas muito pequenas */
+    @media (max-width: 360px) {
+      .invitation-stage {
+        padding: 10px;
+      }
+      .card-content {
+        width: 81%;
+        height: 83%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas transparente para brilho e confetes delicados ao tocar no convite -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Palco principal com listras verticais azul pastel e gelo -->
+  <main class="invitation-stage">
+    <article class="card-wrapper" id="invitation-card" aria-label="Convite de aniversário da Isabela">
+
+      <!-- MOLDURA BARROCA / RECORTADA EM CAMADAS (CREME, AZUL PASTEL, LINHA SLATE-NAVY + PONTOS FINAIS) -->
+      <svg class="frame-svg" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Camada 1: Preenchimento creme externo -->
+        <path
+          d="M 200,48
+             C 220,66 254,60 278,76
+             C 302,92 304,116 328,126
+             C 350,136 356,162 354,196
+             L 348,266
+             L 354,280
+             L 348,294
+             L 354,364
+             C 356,398 350,424 328,434
+             C 304,444 302,468 278,484
+             C 254,500 220,494 200,512
+             C 180,494 146,500 122,484
+             C 98,468 96,444 72,434
+             C 50,424 44,398 46,364
+             L 52,294
+             L 46,280
+             L 52,266
+             L 46,196
+             C 44,162 50,136 72,126
+             C 96,116 98,92 122,76
+             C 146,60 180,66 200,48 Z"
+          fill="#FDFBF7"
+          stroke="#FDFBF7"
+          stroke-width="14"
+          stroke-linejoin="round"
+        />
+
+        <!-- Camada 2: Borda intermediária azul pastel (#B4CFE8) -->
+        <path
+          d="M 200,53
+             C 219,70 252,65 275,80
+             C 298,95 300,119 323,129
+             C 344,138 350,164 348,197
+             L 342,266
+             L 348,280
+             L 342,294
+             L 348,363
+             C 350,396 344,422 323,431
+             C 300,441 298,465 275,480
+             C 252,495 219,490 200,507
+             C 181,490 148,495 125,480
+             C 102,465 100,441 77,431
+             C 56,422 50,396 52,363
+             L 58,294
+             L 52,280
+             L 58,266
+             L 52,197
+             C 50,164 56,138 77,129
+             C 100,119 102,95 125,80
+             C 148,65 181,70 200,53 Z"
+          fill="#FDFBF7"
+          stroke="#B4CFE8"
+          stroke-width="4.5"
+          stroke-linejoin="round"
+        />
+
+        <!-- Camada 3: Linha fina interna azul-ardósia (#465C71) -->
+        <path
+          d="M 200,62
+             C 217,77 248,73 269,87
+             C 290,101 293,124 314,133
+             C 334,142 340,166 338,198
+             L 332,266
+             L 338,280
+             L 332,294
+             L 338,362
+             C 340,394 334,418 314,427
+             C 293,436 290,459 269,473
+             C 248,487 217,483 200,498
+             C 183,483 152,487 131,473
+             C 110,459 107,436 86,427
+             C 66,418 60,394 62,362
+             L 68,294
+             L 62,280
+             L 68,266
+             L 62,198
+             C 60,166 66,142 86,133
+             C 107,124 110,101 131,87
+             C 152,73 183,77 200,62 Z"
+          fill="#FDFBF7"
+          stroke="#465C71"
+          stroke-width="2.1"
+          stroke-linejoin="round"
+        />
+
+        <!-- Círculos creme decorativos (finials) no topo e na base -->
+        <circle cx="200" cy="36" r="11" fill="#FDFBF7" />
+        <circle cx="200" cy="524" r="11" fill="#FDFBF7" />
+      </svg>
+
+      <!-- CONTEÚDO INTERNO DO CONVITE -->
+      <div class="card-content">
+
+        <!-- 1. Laço superior + Texto curvado "YOU'RE INVITED TO" -->
+        <header class="top-header reveal delay-1">
+          <!-- Laço delicado em line-art -->
+          <svg class="top-bow" viewBox="0 0 80 34" fill="none" aria-hidden="true">
+            <path d="M40,15 C32,7 16,5 15,12 C14,18 28,19 40,15 Z" stroke="#465C71" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M40,15 C48,7 64,5 65,12 C66,18 52,19 40,15 Z" stroke="#465C71" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M39,16 C31,20 20,25 14,31" stroke="#465C71" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M41,16 C49,20 60,25 66,31" stroke="#465C71" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="40" cy="15.5" r="2.2" fill="#465C71" />
+          </svg>
+
+          <!-- Texto curvado para cima -->
+          <svg class="arched-title-svg" viewBox="0 0 260 40" aria-label="YOU'RE INVITED TO">
+            <defs>
+              <path id="inviteArc" d="M 18,34 Q 130,6 242,34" />
+            </defs>
+            <text class="arched-title-text" text-anchor="middle">
+              <textPath href="#inviteArc" startOffset="50%">YOU'RE INVITED TO</textPath>
+            </text>
+          </svg>
+        </header>
+
+        <!-- 2. Bolo de aniversário desenhado à mão com 3 velas faiscantes e 2 estrelas -->
+        <section class="cake-section reveal delay-2" aria-hidden="true">
+          <svg class="cake-svg" viewBox="0 0 260 155" fill="none">
+            <!-- Estrela esquerda (levemente mais baixa) -->
+            <path
+              class="twinkle-star star-left"
+              d="M34,82 Q36,90 43,92 Q36,94 34,102 Q32,94 25,92 Q32,90 34,82 Z"
+              fill="#465C71"
+            />
+            <!-- Estrela direita (levemente mais alta) -->
+            <path
+              class="twinkle-star star-right"
+              d="M226,48 Q228,55 234,57 Q228,59 226,66 Q224,59 218,57 Q224,55 226,48 Z"
+              fill="#465C71"
+            />
+
+            <!-- Partículas sutis subindo das velas -->
+            <circle class="candle-spark-dot dot-a" cx="112" cy="18" r="1.6" fill="#A9C7E4" />
+            <circle class="candle-spark-dot dot-b" cx="131" cy="14" r="1.8" fill="#465C71" />
+            <circle class="candle-spark-dot dot-c" cx="149" cy="19" r="1.5" fill="#A9C7E4" />
+            <circle class="candle-spark-dot dot-d" cx="122" cy="20" r="1.3" fill="#B4CFE8" />
+            <circle class="candle-spark-dot dot-e" cx="140" cy="16" r="1.4" fill="#465C71" />
+
+            <!-- Faíscas da vela 1 (esquerda) -->
+            <g class="sparkler-burst sparkler-1" stroke="#465C71" stroke-width="1.3" stroke-linecap="round">
+              <line x1="112" y1="26" x2="112" y2="15" />
+              <line x1="112" y1="26" x2="103" y2="19" />
+              <line x1="112" y1="26" x2="121" y2="19" />
+              <line x1="112" y1="26" x2="101" y2="27" />
+              <line x1="112" y1="26" x2="122" y2="28" />
+              <line x1="112" y1="26" x2="106" y2="33" />
+            </g>
+
+            <!-- Faíscas da vela 2 (centro) -->
+            <g class="sparkler-burst sparkler-2" stroke="#465C71" stroke-width="1.3" stroke-linecap="round">
+              <line x1="131" y1="23" x2="131" y2="12" />
+              <line x1="131" y1="23" x2="122" y2="16" />
+              <line x1="131" y1="23" x2="140" y2="16" />
+              <line x1="131" y1="23" x2="120" y2="25" />
+              <line x1="131" y1="23" x2="142" y2="25" />
+              <line x1="131" y1="23" x2="125" y2="31" />
+              <line x1="131" y1="23" x2="137" y2="31" />
+            </g>
+
+            <!-- Faíscas da vela 3 (direita) -->
+            <g class="sparkler-burst sparkler-3" stroke="#465C71" stroke-width="1.3" stroke-linecap="round">
+              <line x1="150" y1="27" x2="152" y2="16" />
+              <line x1="150" y1="27" x2="142" y2="19" />
+              <line x1="150" y1="27" x2="160" y2="21" />
+              <line x1="150" y1="27" x2="140" y2="28" />
+              <line x1="150" y1="27" x2="161" y2="29" />
+              <line x1="150" y1="27" x2="156" y2="35" />
+            </g>
+
+            <!-- 3 Velas altas no topo do bolo -->
+            <g stroke="#465C71" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="#FDFBF7">
+              <!-- Vela esquerda -->
+              <path d="M110,50 L111,28 L115,28 L114,50" />
+              <!-- Vela centro -->
+              <path d="M129,51 L130,25 L134,25 L133,51" />
+              <!-- Vela direita (levemente inclinada) -->
+              <path d="M145,51 L149,29 L153,30 L149,52" />
+            </g>
+
+            <!-- Topo oval do bolo -->
+            <ellipse cx="130" cy="52" rx="41" ry="8.5" fill="#FDFBF7" stroke="#465C71" stroke-width="1.9" />
+
+            <!-- Corpo do bolo -->
+            <path
+              d="M89,52 L88,97 C88,106 172,106 172,97 L171,52"
+              fill="#FDFBF7"
+              stroke="#465C71"
+              stroke-width="1.9"
+              stroke-linejoin="round"
+            />
+
+            <!-- Duas linhas onduladas de glacê no corpo do bolo -->
+            <path
+              d="M89,67 C99,60 108,76 119,68 C130,60 139,76 151,68 C161,61 166,72 171,67"
+              fill="none"
+              stroke="#465C71"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M88.5,82 C99,75 109,90 120,82 C131,74 140,90 152,82 C161,76 167,85 171.5,81"
+              fill="none"
+              stroke="#465C71"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+
+            <!-- Prato / Pedestal do bolo -->
+            <path
+              d="M88,93 C74,96 71,106 86,111 C110,118 150,118 174,111 C189,106 186,96 172,93"
+              fill="none"
+              stroke="#465C71"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+            <path
+              d="M82,104 C105,113 155,113 178,104"
+              fill="none"
+              stroke="#465C71"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+            <!-- Haste e base do pedestal -->
+            <path
+              d="M123,115 C124,125 123,134 115,139 C108,143 116,147 130,147 C144,147 152,143 145,139 C137,134 136,125 137,115"
+              fill="#FDFBF7"
+              stroke="#465C71"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </section>
+
+        <!-- 3. Título Principal: "Isabela's" + "Birthday" -->
+        <section class="title-block reveal delay-3">
+          <h1 class="name-script">Isabela's</h1>
+          <p class="subtitle-serif">Birthday</p>
+        </section>
+
+        <!-- 4. Divisor pontilhado com mini laço -->
+        <div class="divider-row reveal delay-4" aria-hidden="true">
+          <span class="dotted-line"></span>
+          <svg class="small-bow-svg" viewBox="0 0 46 22" fill="none">
+            <path d="M23,9 C18,4 9,3 9,7.5 C9,11.5 17,12 23,9 Z" stroke="#465C71" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="M23,9 C28,4 37,3 37,7.5 C37,11.5 29,12 23,9 Z" stroke="#465C71" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="M22.5,10 C18,13 12,16 9,20" stroke="#465C71" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M23.5,10 C28,13 34,16 37,20" stroke="#465C71" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <span class="dotted-line"></span>
+        </div>
+
+        <!-- 5. Data e Hora -->
+        <p class="date-time reveal delay-5">20 DE DEZEMBRO AS 11:00</p>
+
+        <!-- 6. Divisor pontilhado com coração -->
+        <div class="divider-row wide reveal delay-6" aria-hidden="true">
+          <span class="dotted-line"></span>
+          <svg class="small-heart-svg" viewBox="0 0 16 14" fill="none">
+            <path d="M8,13.2 C8,13.2 1.2,8.8 1.2,4.4 C1.2,2.2 2.9,0.8 4.8,0.8 C6.1,0.8 7.3,1.5 8,2.6 C8.7,1.5 9.9,0.8 11.2,0.8 C13.1,0.8 14.8,2.2 14.8,4.4 C14.8,8.8 8,13.2 8,13.2 Z" fill="#465C71" />
+          </svg>
+          <span class="dotted-line"></span>
+        </div>
+
+        <!-- 7. Localização com link clicável para o Google Maps + Pin animado -->
+        <a
+          class="location-link reveal delay-7"
+          id="maps-link"
+          href="https://maps.app.goo.gl/iTHYwiJrzDbyjGwm9"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir localização Roça Vovó Heliena e Vovô Geraldo no Google Maps"
+        >
+          <span class="location-text">
+            <span class="location-line">ROÇA VOVÓ HELIENA E</span><br />
+            <span class="location-line">VOVÔ GERALDO</span>
+          </span>
+
+          <span class="map-pin-wrapper" aria-hidden="true">
+            <svg class="map-pin-svg" viewBox="0 0 36 42" fill="none">
+              <!-- Onda pulsante azul-celeste na base -->
+              <ellipse class="pin-ripple" cx="18" cy="36.5" rx="9" ry="2.6" stroke="#2EA7E0" stroke-width="1.6" fill="none" />
+              <!-- Anel oval azul-celeste fixo na base -->
+              <ellipse cx="18" cy="36.5" rx="8.5" ry="2.3" fill="#2EA7E0" />
+              <!-- Marcador (pin) azul-marinho profundo animado -->
+              <g class="pin-body">
+                <path
+                  d="M18,4 C11.4,4 6,9.4 6,16 C6,24.2 18,35 18,35 C18,35 30,24.2 30,16 C30,9.4 24.6,4 18,4 Z"
+                  fill="#2B4664"
+                />
+                <circle cx="18" cy="15.8" r="4.6" fill="#FDFBF7" />
+              </g>
+            </svg>
+          </span>
+        </a>
+
+      </div>
+    </article>
+  </main>
+
+  <script>
+    /**
+     * Sistema leve de partículas interativas (brilhos e confetes delicados)
+     * Ao tocar/clicar no convite (fora do link do Google Maps), libera uma chuva
+     * suave de estrelinhas e pontinhos na paleta do convite.
+     */
+    (function () {
+      const canvas = document.getElementById('sparkle-canvas');
+      const ctx = canvas.getContext('2d');
+      const card = document.getElementById('invitation-card');
+      const mapsLink = document.getElementById('maps-link');
+
+      let particles = [];
+      let animationFrameId = null;
+
+      // Cores fiéis à paleta do convite
+      const palette = ['#A9C7E4', '#B4CFE8', '#465C71', '#FDFBF7', '#2EA7E0'];
+
+      function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function createBurst(x, y, count = 20) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const speed = 1.4 + Math.random() * 3.2;
+          particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: 2.5 + Math.random() * 4,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.015,
+            isStar: Math.random() > 0.45,
+            rotation: Math.random() * Math.PI,
+            rotSpeed: (Math.random() - 0.5) * 0.12
+          });
+        }
+        if (!animationFrameId) {
+          animateParticles();
+        }
+      }
+
+      function drawFourPointStar(x, y, size, rotation) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          const nextAngle = ((i + 0.5) * Math.PI) / 2;
+          ctx.lineTo(Math.cos(angle) * size, Math.sin(angle) * size);
+          ctx.lineTo(Math.cos(nextAngle) * (size * 0.3), Math.sin(nextAngle) * (size * 0.3));
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06; // Gravidade suave
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+          p.rotation += p.rotSpeed;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+
+          if (p.isStar) {
+            drawFourPointStar(p.x, p.y, p.size, p.rotation);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.globalAlpha = 1;
+
+        if (particles.length > 0) {
+          animationFrameId = requestAnimationFrame(animateParticles);
+        } else {
+          animationFrameId = null;
+        }
+      }
+
+      // Dispara brilho ao clicar/tocar em qualquer área do convite fora do link do Maps
+      card.addEventListener('pointerdown', function (e) {
+        if (mapsLink.contains(e.target)) {
+          return;
+        }
+        createBurst(e.clientX, e.clientY, 22);
+      });
+    })();
+  </script>
+</body>
+</html>
